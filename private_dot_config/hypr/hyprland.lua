@@ -230,6 +230,10 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
 	{ locked = true, repeating = true }
 )
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight down"), { locked = true, repeating = true })
+hl.bind("XF86KbdBrightnessUp", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight keyboardUp"), { locked = true })
+hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight keyboardDown"), { locked = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player spotify play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl --player spotify previous"), { locked = true })
