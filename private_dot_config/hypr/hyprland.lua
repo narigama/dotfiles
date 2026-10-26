@@ -34,7 +34,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "kitty"
 local fileManager = "nautilus --new-window"
-local menu = "qs -p $HOME/.config/narigama-shell ipc call launcher toggle"
+local menu = "qs -c narigama-shell ipc call launcher toggle"
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -62,7 +62,7 @@ hl.on("hyprland.start", function()
 	-- hl.exec_cmd("ashell") -- replaced by wayle 2026-06-22 (re-enable to revert)
 	hl.exec_cmd("awww-daemon")
 	-- hl.exec_cmd("wayle panel start") -- replaced by narigama-shell 2026-10-07 (re-enable to revert)
-	hl.exec_cmd("qs -p $HOME/.config/narigama-shell")
+	hl.exec_cmd("qs -c narigama-shell")
 	hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 	hl.exec_cmd("easyeffects --service-mode")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -219,7 +219,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -anl"))
 hl.bind(mainMod .. " + End", hl.dsp.exit())
 
 -- Multimedia / OSD Keys
-hl.bind("Caps_Lock", hl.dsp.exec_cmd("sleep 0.1 && qs -p $HOME/.config/narigama-shell ipc call osd capsLock"), { locked = true })
+hl.bind("Caps_Lock", hl.dsp.exec_cmd("sleep 0.1 && qs -c narigama-shell ipc call osd capsLock"), { locked = true })
 hl.bind(
 	"XF86AudioRaiseVolume",
 	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
@@ -230,10 +230,10 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
 	{ locked = true, repeating = true }
 )
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight up"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight down"), { locked = true, repeating = true })
-hl.bind("XF86KbdBrightnessUp", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight keyboardUp"), { locked = true })
-hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("qs -p $HOME/.config/narigama-shell ipc call backlight keyboardDown"), { locked = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("qs -c narigama-shell ipc call backlight up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("qs -c narigama-shell ipc call backlight down"), { locked = true, repeating = true })
+hl.bind("XF86KbdBrightnessUp", hl.dsp.exec_cmd("qs -c narigama-shell ipc call backlight keyboardUp"), { locked = true })
+hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("qs -c narigama-shell ipc call backlight keyboardDown"), { locked = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player spotify play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl --player spotify previous"), { locked = true })
