@@ -49,6 +49,7 @@ hl.env("NVD_BACKEND", "direct")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("SSH_AUTH_SOCK", (os.getenv("XDG_RUNTIME_DIR") or "$XDG_RUNTIME_DIR") .. "/keyring/ssh")
 
 -------------------
@@ -126,6 +127,7 @@ hl.config({
 		force_default_wallpaper = 1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
 		allow_session_lock_restore = true, -- narigama-shell can relock after restarting, instead of the red screen
+		bell_sound = "none", -- notification sounds are handled by narigama-shell
 	},
 
 	cursor = {

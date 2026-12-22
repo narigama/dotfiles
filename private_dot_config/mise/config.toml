@@ -53,8 +53,12 @@ tmux = "latest"
 gh = "latest"
 duckdb = "latest"
 trivy = "latest"
+dagger = "latest"
+"aqua:mozilla/sccache" = "0.21.0"
+git-lfs = "latest"
+vale = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = []
-trusted_config_paths = ["~/code"]
+trusted_config_paths = ["~/code", "~/.local/share/borg/worktrees"]
 experimental = true

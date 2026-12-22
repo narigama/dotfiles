@@ -1,0 +1,5 @@
+{{- $build_drive := promptStringOnce . "build_drive" "Build drive mount path for Rust output and sccache (blank for none)" -}}
+{{- $sccache_size := promptStringOnce . "sccache_size" "sccache cache size" "40G" -}}
+[data]
+build_drive = {{ $build_drive | quote }}
+sccache_size = {{ $sccache_size | quote }}

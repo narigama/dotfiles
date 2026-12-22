@@ -356,3 +356,8 @@ touch $HOME/.secret_stuff
 source $HOME/.secret_stuff
 
 
+
+fish_add_path ~/.local/bin
+
+# Machine-only settings; not managed by chezmoi.
+test -f ~/.config/fish/local.fish; and source ~/.config/fish/local.fish

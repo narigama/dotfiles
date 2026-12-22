@@ -1,0 +1,15 @@
+{{- $build_drive := and (hasKey . "build_drive") .build_drive -}}
+[build]
+{{- if $build_drive }}
+# The root disk is too small: Rust output and the compile cache live on the build drive (mount it first).
+target-dir = "{{ .build_drive }}/cargo/target"
+{{- else }}
+target-dir = ".cargo/target"
+{{- end }}
+rustc-wrapper = "{{ .chezmoi.homeDir }}/.local/share/mise/shims/sccache"
+
+[env]
+{{- if $build_drive }}
+SCCACHE_DIR = "{{ .build_drive }}/cargo/sccache"
+{{- end }}
+SCCACHE_CACHE_SIZE = "{{ if hasKey . "sccache_size" }}{{ .sccache_size }}{{ else }}40G{{ end }}"
